@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFSU2 Save Editor — Liberar Tudo & Dinheiro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="badge">PC • Formato 20CM</div>
+      <h1>Need for Speed: Underground 2</h1>
+      <p class="subtitle">Save Editor — Dinheiro, Tunagem de Motor, Peças Uniques e Visuais</p>
+    </header>
+
+    <section class="card upload-card" id="dropZone">
+      <input type="file" id="fileInput" hidden />
+      <div class="upload-content">
+        <div class="upload-icon">📁</div>
+        <h2>Carregar Arquivo de Save</h2>
+        <p>Arraste o arquivo do seu perfil para cá ou clique para selecionar</p>
+        <button type="button" class="btn btn-primary" id="selectFileBtn">Selecionar Save</button>
+        <p class="hint">
+          Caminho padrão no Windows:
+          <code>%LOCALAPPDATA%\NFS Underground 2\&lt;SeuPerfil&gt;</code>
+          (arquivo sem extensão com o nome do perfil)
+        </p>
+      </div>
+    </section>
+
+    <section class="card status-card hidden" id="statusCard">
+      <div class="status-grid">
+        <div>
+          <span class="label">Arquivo</span>
+          <strong id="fileName">-</strong>
+        </div>
+        <div>
+          <span class="label">Tamanho</span>
+          <strong id="fileSize">-</strong>
+        </div>
+        <div>
+          <span class="label">Assinatura</span>
+          <strong id="fileMagic">-</strong>
+        </div>
+        <div>
+          <span class="label">Checksums CRC-32</span>
+          <strong id="crcStatus">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <main id="editorPanel" class="hidden">
+      <section class="card">
+        <div class="card-header">
+          <h3>💰 Dinheiro & Carreira</h3>
+          <button type="button" class="btn btn-accent" id="unlockEverythingBtn">
+            ⚡ Liberar Tudo + Dinheiro Máximo
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="moneyInput">Dinheiro (Cash)</label>
+            <input type="number" id="moneyInput" min="0" max="2147483647" step="1000" />
+            <div class="quick-btns">
+              <button type="button" class="btn btn-sm" data-add-money="100000">+100k</button>
+              <button type="button" class="btn btn-sm" data-set-money="1000000">1 Milhão</button>
+              <button type="button" class="btn btn-sm" data-set-money="999999999">999.999.999</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="stageSelect">Estágio da Carreira</label>
+            <select id="stageSelect">
+              <option value="keep">Manter estágio atual</option>
+              <option value="0">0 — Intro</option>
+              <option value="1">1 — Estágio 1</option>
+              <option value="2">2 — Estágio 2</option>
+              <option value="3">3 — Estágio 3</option>
+              <option value="4">4 — Estágio 4</option>
+              <option value="5">5 — Estágio 5</option>
+              <option value="6">6 — Pós-Carreira (Todas as Lojas/Áreas)</option>
+            </select>
+            <p class="field-note">Atual no save: <span id="currentStageText">-</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h3>🔧 Liberar Peças e Tunagem (Slots da Garagem)</h3>
+          <button type="button" class="btn btn-sm" id="selectAllUnlocksBtn">Marcar Todas</button>
+        </div>
+
+        <div class="slots-bar">
+          <span>Aplicar nos slots:</span>
+          <label class="chip"><input type="checkbox" class="slot-cb" value="0" checked /> Slot 1</label>
+          <label class="chip"><input type="checkbox" class="slot-cb" value="1" checked /> Slot 2</label>
+          <label class="chip"><input type="checkbox" class="slot-cb" value="2" checked /> Slot 3</label>
+          <label class="chip"><input type="checkbox" class="slot-cb" value="3" checked /> Slot 4</label>
+          <label class="chip"><input type="checkbox" class="slot-cb" value="4" checked /> Slot 5</label>
+        </div>
+
+        <div class="unlock-list">
+          <label class="unlock-item">
+            <input type="checkbox" id="chkPerformance" checked />
+            <div>
+              <strong>Peças de Performance & Tunagem de Motor</strong>
+              <span>Libera todos os níveis (1, 2 e 3) de Motor, Turbo, ECU, Transmissão, NOS, Suspensão, Freios, Pneus e Redução de Peso.</span>
+            </div>
+          </label>
+
+          <label class="unlock-item">
+            <input type="checkbox" id="chkUniques" checked />
+            <div>
+              <strong>Peças Uniques (Outrun Unique Performance)</strong>
+              <span>Ativa os 9 upgrades únicos de performance (motor, turbo, transmissão, ECU, etc.) nos slots selecionados.</span>
+            </div>
+          </label>
+
+          <label class="unlock-item">
+            <input type="checkbox" id="chkBody" checked />
+            <div>
+              <strong>Partes de Carroceria (Body Parts)</strong>
+              <span>Libera para-choques, saias laterais, spoilers, capôs, entradas de ar, faróis, lanternas, retrovisores e escapamentos.</span>
+            </div>
+          </label>
+
+          <label class="unlock-item">
+            <input type="checkbox" id="chkSpecialties" checked />
+            <div>
+              <strong>Especialidades (Specialties)</strong>
+              <span>Libera neon, portas tesoura/suicida, hidráulica, som/porta-malas, NOS purge, spinners e detalhes especiais.</span>
+            </div>
+          </label>
+
+          <label class="unlock-item">
+            <input type="checkbox" id="chkGraphics" checked />
+            <div>
+              <strong>Vinis e Adesivos (Graphics & Decals)</strong>
+              <span>Libera todos os vinis, adesivos de patrocinadores e pinturas especiais.</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <section class="actions-bar">
+        <button type="button" class="btn btn-secondary" id="downloadBackupBtn">
+          💾 Baixar Backup Original
+        </button>
+        <button type="button" class="btn btn-success" id="saveDownloadBtn">
+          ✅ Aplicar Alterações e Baixar Save
+        </button>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
